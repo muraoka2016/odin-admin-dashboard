@@ -1,0 +1,263 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@400;500;600;700&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body,
+input,
+button {
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sidebar-header h1,
+h2,
+h3 {
+  font-family: "Cinzel Decorative", serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+main {
+  display: grid;
+  height: 100vh;
+  grid-template: auto 1fr / 250px 1fr;
+
+  grid-template-areas:
+    "sidebar header"
+    "sidebar content";
+}
+
+header {
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #2a2a2a;
+  padding: 12px 20px;
+}
+
+.header-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-row-top {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background-color: #262626;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 6px 12px;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.nav-row-top:focus-within {
+  border-color: #ffd700;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+.nav-row-top .icon-search {
+  color: #888;
+  margin-right: 10px;
+}
+.nav-row-top:focus-within .icon-search {
+  color: #ffd700;
+}
+
+.nav-row-top input[type="text"] {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 14px;
+  padding-right: 40px;
+}
+
+.nav-row-top .search-shortcut {
+  color: #555;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 12px;
+  font-family: monospace;
+  position: absolute;
+  right: 55px;
+  pointer-events: none;
+}
+.nav-row-top:focus-within .search-shortcut {
+  opacity: 0;
+}
+
+.nav-row-top .notification-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  color: #888;
+  position: relative;
+  margin-left: 10px;
+  transition: color 0.3s;
+}
+.nav-row-top .notification-btn:hover {
+  color: #ffd700;
+}
+.nav-row-top .notification-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  background-color: #ff3b30;
+  border-radius: 50%;
+  border: 1.5px solid #262626;
+}
+
+.nav-row-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 4px 0 4px;
+}
+
+.duel-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-img {
+  border-radius: 50%;
+  border: 2px solid #2a2a2a;
+  object-fit: cover;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profile-info h4 {
+  margin: 0;
+  font-size: 15px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.rank-badge {
+  font-size: 12px;
+}
+
+.status-label {
+  color: #888;
+}
+
+.status-value {
+  color: #ffd700;
+  font-weight: 500;
+}
+
+.deck-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-deck {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: #f3a81a;
+  border: 1px solid #f3a81a;
+  color: #000000;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: #ffd700;
+  border-color: #ffd700;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+.btn-secondary {
+  background-color: #262626;
+  border: 1px solid #444;
+  color: #b3b3b3;
+}
+
+.btn-secondary:hover {
+  background-color: #333333;
+  border-color: #f3a81a;
+  color: #ffffff;
+}
+
+aside {
+  grid-area: sidebar;
+  display: grid;
+  grid-template-rows: 50px auto auto;
+  background-color: #000000;
+  color: #b3b3b3;
+  padding: 30px;
+  gap: 10px;
+  height: 100vh;
+}
+
+aside h3 {
+  color: #ffffff;
+}
+
+aside h3 svg {
+  color: #f3a81a;
+  filter: drop-shadow(0 0 6px rgba(243, 168, 26, 0.5));
+}
+
+aside ul li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+
+  color: #a0a0a0;
+  font-weight: 500;
+  font-size: 14px;
+
+  transition: all 0.2s ease-in-out;
+  border-radius: 6px;
+}
+
+aside ul li svg {
+  transition: transform 0.2s ease;
+}
+
+aside ul li:hover {
+  color: #ffffff;
+  background-color: #161616;
+}
+
+aside ul li:hover svg {
+  color: #f3a81a;
+  transform: translateX(2px);
+}
+
+aside ul li.active {
+  color: #ffffff;
+  background-color: #1a1a1a;
+}
+aside ul li.active svg {
+  color: #f3a81a;
+}
